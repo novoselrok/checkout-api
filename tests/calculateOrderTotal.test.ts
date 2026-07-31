@@ -6,30 +6,28 @@ import { calculateOrderTotal } from '../src/services/calculateOrderTotal.js';
 describe('calculateOrderTotal', () => {
   it.each([
     {
-      name: 'a single item',
+      name: 'a cart without a coupon',
       cart: {
-        items: [{ name: 'T-shirt', priceInCents: 3000, quantity: 1 }],
+        items: [{ name: 'T-shirt', priceInCents: 3000, quantity: 2 }],
       } satisfies Cart,
       expected: {
-        subtotalInCents: 3000,
+        subtotalInCents: 6000,
         discountInCents: 0,
         shippingInCents: 0,
-        totalInCents: 3000,
+        totalInCents: 6000,
       },
     },
     {
-      name: 'multiple items and quantities',
+      name: 'a cart with the SAVE10 coupon',
       cart: {
-        items: [
-          { name: 'T-shirt', priceInCents: 3000, quantity: 2 },
-          { name: 'Socks', priceInCents: 750, quantity: 3 },
-        ],
+        items: [{ name: 'T-shirt', priceInCents: 3000, quantity: 2 }],
+        couponCode: 'SAVE10',
       } satisfies Cart,
       expected: {
-        subtotalInCents: 8250,
-        discountInCents: 0,
+        subtotalInCents: 6000,
+        discountInCents: 600,
         shippingInCents: 0,
-        totalInCents: 8250,
+        totalInCents: 5400,
       },
     },
   ])('calculates a quote for $name', ({ cart, expected }) => {
