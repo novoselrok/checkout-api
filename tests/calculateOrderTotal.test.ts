@@ -45,6 +45,26 @@ describe('calculateOrderTotal', () => {
         totalInCents: 5400,
       },
     },
+    {
+      name: 'a coupon code in lowercase',
+      cart: createCart(3000, { quantity: 2, couponCode: 'save10' }),
+      expected: {
+        subtotalInCents: 6000,
+        discountInCents: 600,
+        shippingInCents: 0,
+        totalInCents: 5400,
+      },
+    },
+    {
+      name: 'a coupon code surrounded by whitespace',
+      cart: createCart(3000, { quantity: 2, couponCode: '  Save10  ' }),
+      expected: {
+        subtotalInCents: 6000,
+        discountInCents: 600,
+        shippingInCents: 0,
+        totalInCents: 5400,
+      },
+    },
   ])('calculates a quote for $name', ({ cart, expected }) => {
     expect(calculateOrderTotal(cart)).toEqual(expected);
   });
