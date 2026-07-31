@@ -41,6 +41,21 @@ describe('calculateOrderTotal', () => {
         totalInCents: 5001,
       },
     },
+    {
+      name: 'multiple items and quantities',
+      cart: {
+        items: [
+          { name: 'T-shirt', priceInCents: 3000, quantity: 2 },
+          { name: 'Socks', priceInCents: 750, quantity: 3 },
+        ],
+      } satisfies Cart,
+      expected: {
+        subtotalInCents: 8250,
+        discountInCents: 0,
+        shippingInCents: 0,
+        totalInCents: 8250,
+      },
+    },
   ])('calculates a quote for $name', ({ cart, expected }) => {
     expect(calculateOrderTotal(cart)).toEqual(expected);
   });
