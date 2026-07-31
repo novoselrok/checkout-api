@@ -6,15 +6,39 @@ import { calculateOrderTotal } from '../src/services/calculateOrderTotal.js';
 describe('calculateOrderTotal', () => {
   it.each([
     {
-      name: 'a single item',
+      name: 'a subtotal below the free shipping threshold',
       cart: {
-        items: [{ name: 'T-shirt', priceInCents: 3000, quantity: 1 }],
+        items: [{ name: 'T-shirt', priceInCents: 4999, quantity: 1 }],
       } satisfies Cart,
       expected: {
-        subtotalInCents: 3000,
+        subtotalInCents: 4999,
+        discountInCents: 0,
+        shippingInCents: 500,
+        totalInCents: 5499,
+      },
+    },
+    {
+      name: 'a subtotal exactly at the free shipping threshold',
+      cart: {
+        items: [{ name: 'T-shirt', priceInCents: 5000, quantity: 1 }],
+      } satisfies Cart,
+      expected: {
+        subtotalInCents: 5000,
         discountInCents: 0,
         shippingInCents: 0,
-        totalInCents: 3000,
+        totalInCents: 5000,
+      },
+    },
+    {
+      name: 'a subtotal above the free shipping threshold',
+      cart: {
+        items: [{ name: 'T-shirt', priceInCents: 5001, quantity: 1 }],
+      } satisfies Cart,
+      expected: {
+        subtotalInCents: 5001,
+        discountInCents: 0,
+        shippingInCents: 0,
+        totalInCents: 5001,
       },
     },
     {
