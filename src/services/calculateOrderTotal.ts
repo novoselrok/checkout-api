@@ -1,3 +1,4 @@
+import { roundMoney } from '../helpers/money.js';
 import type { Cart } from '../models/Cart.js';
 import type { OrderQuote } from '../models/OrderQuote.js';
 
@@ -14,7 +15,7 @@ function calculateSubtotal(items: Cart['items']): number {
 export function calculateOrderTotal({ items, couponCode }: Cart): OrderQuote {
   const subtotalInCents = calculateSubtotal(items);
   const discountInCents =
-    couponCode === 'SAVE10' ? Math.round(subtotalInCents * 0.1) : 0;
+    couponCode === 'SAVE10' ? roundMoney(subtotalInCents * 0.1) : 0;
   const shippingInCents =
     subtotalInCents >= FREE_SHIPPING_THRESHOLD_IN_CENTS
       ? 0
