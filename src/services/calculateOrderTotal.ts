@@ -8,15 +8,16 @@ function calculateSubtotal(items: Cart['items']): number {
   );
 }
 
-export function calculateOrderTotal({ items }: Cart): OrderQuote {
+export function calculateOrderTotal({ items, couponCode }: Cart): OrderQuote {
   const subtotalInCents = calculateSubtotal(items);
-  const discountInCents = 0;
+  const discount =
+    couponCode === 'SAVE10' ? Math.round(subtotalInCents * 0.1) : 0;
   const shippingInCents = 0;
-  const totalInCents = subtotalInCents;
+  const totalInCents = subtotalInCents - discount + shippingInCents;
 
   return {
     subtotalInCents,
-    discountInCents,
+    discountInCents: discount,
     shippingInCents,
     totalInCents,
   };
