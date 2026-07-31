@@ -18,6 +18,19 @@ describe('calculateOrderTotal', () => {
       },
     },
     {
+      name: 'a cart with an unknown coupon code',
+      cart: {
+        items: [{ name: 'T-shirt', priceInCents: 3000, quantity: 2 }],
+        couponCode: 'NOTACOUPON',
+      } satisfies Cart,
+      expected: {
+        subtotalInCents: 6000,
+        discountInCents: 0,
+        shippingInCents: 0,
+        totalInCents: 6000,
+      },
+    },
+    {
       name: 'a cart with the SAVE10 coupon',
       cart: {
         items: [{ name: 'T-shirt', priceInCents: 3000, quantity: 2 }],
