@@ -3,13 +3,21 @@ import { describe, expect, it } from 'vitest';
 import type { Cart } from '../src/models/Cart.js';
 import { calculateOrderTotal } from '../src/services/calculateOrderTotal.js';
 
+function createCart(
+  priceInCents: number,
+  { quantity = 1, couponCode }: { quantity?: number; couponCode?: string } = {},
+): Cart {
+  return {
+    items: [{ name: 'T-shirt', priceInCents, quantity }],
+    couponCode,
+  };
+}
+
 describe('calculateOrderTotal', () => {
   it.each([
     {
       name: 'a subtotal below the free shipping threshold',
-      cart: {
-        items: [{ name: 'T-shirt', priceInCents: 4999, quantity: 1 }],
-      } satisfies Cart,
+      cart: createCart(4999),
       expected: {
         subtotalInCents: 4999,
         discountInCents: 0,
@@ -19,9 +27,7 @@ describe('calculateOrderTotal', () => {
     },
     {
       name: 'a subtotal exactly at the free shipping threshold',
-      cart: {
-        items: [{ name: 'T-shirt', priceInCents: 5000, quantity: 1 }],
-      } satisfies Cart,
+      cart: createCart(5000),
       expected: {
         subtotalInCents: 5000,
         discountInCents: 0,
@@ -31,9 +37,7 @@ describe('calculateOrderTotal', () => {
     },
     {
       name: 'a subtotal above the free shipping threshold',
-      cart: {
-        items: [{ name: 'T-shirt', priceInCents: 5001, quantity: 1 }],
-      } satisfies Cart,
+      cart: createCart(5001),
       expected: {
         subtotalInCents: 5001,
         discountInCents: 0,
@@ -58,10 +62,7 @@ describe('calculateOrderTotal', () => {
     },
     {
       name: 'a cart with an unknown coupon code',
-      cart: {
-        items: [{ name: 'T-shirt', priceInCents: 3000, quantity: 2 }],
-        couponCode: 'NOTACOUPON',
-      } satisfies Cart,
+      cart: createCart(3000, { quantity: 2, couponCode: 'NOTACOUPON' }),
       expected: {
         subtotalInCents: 6000,
         discountInCents: 0,
@@ -71,10 +72,7 @@ describe('calculateOrderTotal', () => {
     },
     {
       name: 'a cart with the SAVE10 coupon',
-      cart: {
-        items: [{ name: 'T-shirt', priceInCents: 3000, quantity: 2 }],
-        couponCode: 'SAVE10',
-      } satisfies Cart,
+      cart: createCart(3000, { quantity: 2, couponCode: 'SAVE10' }),
       expected: {
         subtotalInCents: 6000,
         discountInCents: 600,
@@ -84,10 +82,7 @@ describe('calculateOrderTotal', () => {
     },
     {
       name: 'a cart with the SAVE10 coupon below the free shipping threshold',
-      cart: {
-        items: [{ name: 'T-shirt', priceInCents: 4000, quantity: 1 }],
-        couponCode: 'SAVE10',
-      } satisfies Cart,
+      cart: createCart(4000, { couponCode: 'SAVE10' }),
       expected: {
         subtotalInCents: 4000,
         discountInCents: 400,
@@ -97,10 +92,7 @@ describe('calculateOrderTotal', () => {
     },
     {
       name: 'a cart whose discount drops it below the free shipping threshold',
-      cart: {
-        items: [{ name: 'T-shirt', priceInCents: 5000, quantity: 1 }],
-        couponCode: 'SAVE10',
-      } satisfies Cart,
+      cart: createCart(5000, { couponCode: 'SAVE10' }),
       expected: {
         subtotalInCents: 5000,
         discountInCents: 500,
