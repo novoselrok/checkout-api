@@ -63,6 +63,16 @@ describe('calculateOrderTotal', () => {
       },
     },
     {
+      name: 'a cart with the SAVE10 coupon in a different case and with surrounding whitespace',
+      cart: createCart(3000, '  save10 '),
+      expected: {
+        subtotalInCents: 3000,
+        discountInCents: 300,
+        shippingInCents: 500,
+        totalInCents: 3200,
+      },
+    },
+    {
       name: 'a cart with an unknown coupon',
       cart: createCart(3000, 'NOPE'),
       expected: {

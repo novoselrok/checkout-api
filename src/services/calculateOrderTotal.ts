@@ -11,8 +11,9 @@ function calculateSubtotal(items: Cart['items']): number {
 
 export function calculateOrderTotal({ items, couponCode }: Cart): OrderQuote {
   const subtotalInCents = calculateSubtotal(items);
+  const normalizedCouponCode = couponCode?.trim().toUpperCase();
   const discountInCents =
-    couponCode === 'SAVE10' ? roundMoney(subtotalInCents * 0.1) : 0;
+    normalizedCouponCode === 'SAVE10' ? roundMoney(subtotalInCents * 0.1) : 0;
   const shippingInCents = subtotalInCents >= 5000 ? 0 : 500;
   const totalInCents = subtotalInCents - discountInCents + shippingInCents;
 
