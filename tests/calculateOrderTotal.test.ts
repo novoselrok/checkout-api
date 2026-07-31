@@ -53,6 +53,16 @@ describe('calculateOrderTotal', () => {
       },
     },
     {
+      name: 'a cart with the SAVE10 coupon and a discount that does not land on a whole cent',
+      cart: createCart(999, 'SAVE10'),
+      expected: {
+        subtotalInCents: 999,
+        discountInCents: 100,
+        shippingInCents: 500,
+        totalInCents: 1399,
+      },
+    },
+    {
       name: 'a cart with the SAVE10 coupon discounted below the free shipping threshold',
       cart: createCart(5000, 'SAVE10'),
       expected: {
